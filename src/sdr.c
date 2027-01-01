@@ -739,7 +739,7 @@ static int print_usage(void)
 	      "            with -w FILE: write the DMR voice in it\n"
 	      "  -t SEC    stop after this time\n"
 	      "  -v PCT    volume (default 70)\n"
-	      "  -d PORT   USB port (default: detected)\n"
+	      "  -d PORT   native USB port of the board (default: detected)\n"
 	      "  -P N      port of the web page (default 8073)\n"
 	      "  -T N      port of the rtl_tcp server (default 1234)\n"
 	      "  -A        accept connections from the network, no password\n"

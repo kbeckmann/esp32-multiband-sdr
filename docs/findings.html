@@ -1577,8 +1577,8 @@ uint32_t g = (REG_READ(0x600a702c) &amp; 0x00ffffff) | 1 &lt;&lt; 23;
 REG_WRITE(0x600a702c, g | 44 &lt;&lt; 24);   <i>/* neighboring value first: only a change takes effect */</i>
 esp_rom_delay_us(2);
 REG_WRITE(0x600a702c, g | 45 &lt;&lt; 24);</pre>
-	<p>For experiments, the firmware also accepts register commands as lines of text on its USB serial port, while the host application is not running. The register number is decimal, all other numbers are hexadecimal. The reply is the value read back. Tuning overwrites these settings.</p>
-<pre data-t="On the USB serial port" data-l="text">i 62 1 16          <i>read block 0x62, host 1, register 16</i>
+	<p>For experiments, the firmware also accepts register commands as lines of text on the native USB port, while the host application is not running. The register number is decimal, all other numbers are hexadecimal. The reply is the value read back. Tuning overwrites these settings.</p>
+<pre data-t="On the native USB port" data-l="text">i 62 1 16          <i>read block 0x62, host 1, register 16</i>
 I 62 1 16 f        <i>write 0x0f to it: LO divider on</i>
 p 600a702c         <i>read address 0x600a702c</i>
 P 600a702c VALUE   <i>write a 32-bit value to it</i></pre>

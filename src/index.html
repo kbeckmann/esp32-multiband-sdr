@@ -1704,7 +1704,7 @@ function statusText() {
 	const load = `CPU ${s.cpu}%, gaps ${s.gaps}, lost ${s.lost}`;
 
 	if (!s.board)
-		return 'No receiver. Connect the native USB port of the board.';
+		return 'No receiver. Check the USB connection of the board.';
 	if (+s.job === 1)
 		return `ADS-B reception, audio off. ${load}`;
 	if (+s.job === FRAMES)

@@ -1,7 +1,8 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
 #
-# Build the firmware and write it to the board. Options are passed to idf.py:
+# Build the firmware and write it to the board. Options are passed to idf.py,
+# -p is the UART port of the board:
 #
 #	./flash -p /dev/cu.usbmodem1234
 

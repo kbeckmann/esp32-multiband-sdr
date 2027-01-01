@@ -44,9 +44,13 @@ https://github.com/user-attachments/assets/35bb80d7-1043-4f21-8395-e1ece7fc0d99
 
 ### Getting started
 
-Required: an ESP32-C6 board with two USB ports (UART and native USB), a C compiler and
-[ESP-IDF 6.1](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/get-started/), installed in `~/esp/esp-idf` or at the
-path in `IDF_PATH`.
+Required:
+
+- an ESP32-C6 board that provides the UART and the native USB port of the chip, on one shared connector or on two. Developed and
+  tested with the Waveshare ESP32-C6-DEV-KIT-N16
+- a C compiler
+- [ESP-IDF 6.1](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/get-started/), installed in `~/esp/esp-idf` or at the
+  path in `IDF_PATH`
 
 ```sh
 git clone https://github.com/kbeckmann/esp32-multiband-sdr
@@ -56,9 +60,12 @@ cd esp32-multiband-sdr/src
 ./run web           # build the program, start it and open http://localhost:8073
 ```
 
-1. **Connect both USB ports** of the board. The UART port is used for flashing, the native USB port for operation.
-2. **Find the UART port:** `ls /dev/cu.usbmodem*` on macOS, `ls /dev/ttyACM* /dev/ttyUSB*` on Linux. To tell the ports apart,
-   disconnect one and list again. `./run` detects the native USB port by itself.
+1. **Connect the board.** The computer must detect two serial ports: the UART for flashing, the native USB port for operation.
+   Boards with an integrated USB hub, such as the Waveshare ESP32-C6-DEV-KIT-N16, require one cable. Boards with two USB
+   connectors require two.
+2. **Find the UART port:** `ls /dev/cu.*` on macOS, `ls -l /dev/serial/by-id` on Linux. The native USB port is the one named
+   `Espressif_USB_JTAG_serial_debug_unit` on Linux, and `cu.usbmodem` with a short number, such as `cu.usbmodem11401`, on macOS. The
+   other one is the UART. `./run` detects the native USB port by itself.
 3. **Verify operation:** press the preset **Xtal 2240**. A constant tone confirms operation. It is a harmonic of the
    on-board crystal and requires no antenna signal.
 
